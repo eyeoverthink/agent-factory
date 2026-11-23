@@ -1,0 +1,37 @@
+# Agent Factory prototype.
+# Public HTTP is proxied to internal port 8080.
+# Health check: GET /health
+# This file does not deploy anything by itself.
+
+app = "agent-factory-proto"
+primary_region = "iad"
+
+[build]
+
+[env]
+  PORT = "8080"
+  DATA_DIR = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+  cpus = 1
+
+[[mounts]]
+  source = "factory_data"
+  destination = "/data"
