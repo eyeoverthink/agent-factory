@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Factory</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <p class="mark">Agent Factory</p>
+    <h1>A workspace from a few business facts.</h1>
+    <p class="lede">Name the business, say what it needs, and download a small agent workspace. The draft is editable before the zip is built. Free-tier workspaces carry a visible watermark and a license id.</p>
+  </header>
+
+  <ol class="steps" aria-label="Wizard steps">
+    <li data-step="1" class="on">1 Basics</li>
+    <li data-step="2">2 Roster</li>
+    <li data-step="3">3 Download</li>
+  </ol>
+
+  <main>
+    <section id="basics" class="panel">
+      <form id="basics-form">
+        <label>Business name
+          <input name="businessName" required maxlength="80" placeholder="Northwind Goods" autocomplete="organization">
+        </label>
+        <label>Business model
+          <select name="businessModel">
+            <option value="shop">Shop</option>
+            <option value="software">Software</option>
+            <option value="services">Services</option>
+            <option value="creator">Creator</option>
+            <option value="local">Local</option>
+            <option value="general">General</option>
+          </select>
+        </label>
+        <label>Goals
+          <textarea name="goals" required maxlength="2000" rows="4" placeholder="Answer product questions and keep the catalog accurate."></textarea>
+        </label>
+        <label>Number of agents
+          <input name="agentCount" type="number" min="1" max="5" value="2" required>
+        </label>
+        <label>Agent names, one per line
+          <textarea name="agentNames" rows="4" placeholder="Leave a line blank to keep the suggested name."></textarea>
+        </label>
+        <button type="submit">Draft the roster</button>
+      </form>
+    </section>
+
+    <section id="roster" class="panel" hidden>
+      <p id="source-note" class="note"></p>
+      <div id="cards"></div>
+      <div class="row">
+        <button type="button" id="back">Back</button>
+        <button type="button" id="download">Download workspace zip</button>
+      </div>
+    </section>
+
+    <section id="done" class="panel" hidden>
+      <h2>Workspace downloaded.</h2>
+      <p>Unzip it, copy <code>.env.example</code> to <code>.env</code>, and add your own key if you want a model. The file ships with blank placeholders. The README, each manifest, and the images in <code>assets/</code> show the free-tier watermark and the license id.</p>
+      <p>On launch the workspace registers with this app when <code>REGISTRY_URL</code> points here.</p>
+      <button type="button" id="again">Start another</button>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+  </main>
+
+  <footer>
+    <p>One template. One agent type. No shared API keys in the download.</p>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

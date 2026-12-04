@@ -1,0 +1,17 @@
+{
+  "name": "agent-factory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Wizard that generates a ready-to-run agent workspace zip.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/server.ts",
+    "test": "node --experimental-strip-types --test test/*.test.ts"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2"
+  }
+}
